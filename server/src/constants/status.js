@@ -1,0 +1,2 @@
+export const USER_STATUSES = Object.freeze({ ACTIVE: 'ACTIVE', SUSPENDED: 'SUSPENDED', INACTIVE: 'INACTIVE' });
+export const LOAN_STATUSES = Object.freeze({ ACTIVE: 'ACTIVE', RETURNED: 'RETURNED', LOST: 'LOST' });

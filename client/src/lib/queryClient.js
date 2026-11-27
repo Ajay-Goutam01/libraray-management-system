@@ -1,0 +1,14 @@
+import { QueryClient } from "@tanstack/react-query";
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30000,
+      refetchOnWindowFocus: false,
+      retry: (count, error) =>
+        count < 1 && (!error.response || error.response.status >= 500),
+    },
+    mutations: { retry: false },
+  },
+});
+export const refreshLibrary = () =>
+  queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] !== "auth" });

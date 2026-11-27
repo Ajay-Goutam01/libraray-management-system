@@ -1,0 +1,655 @@
+{
+  "post /auth/admin/login": {
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "password": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "required": [
+      "email",
+      "password"
+    ],
+    "additionalProperties": false
+  },
+  "post /auth/student/login": {
+    "type": "object",
+    "properties": {
+      "identifier": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 320
+      },
+      "password": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "required": [
+      "identifier",
+      "password"
+    ],
+    "additionalProperties": false
+  },
+  "patch /auth/change-password": {
+    "type": "object",
+    "properties": {
+      "currentPassword": {
+        "type": "string"
+      },
+      "newPassword": {
+        "type": "string",
+        "minLength": 8
+      },
+      "confirmPassword": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "currentPassword",
+      "newPassword",
+      "confirmPassword"
+    ],
+    "additionalProperties": false
+  },
+  "post /students": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 150
+      },
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "enrollmentNumber": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "department": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 150
+      },
+      "course": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 150
+      },
+      "semester": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "academicYear": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+      },
+      "phone": {
+        "type": "string",
+        "maxLength": 30,
+        "nullable": true
+      },
+      "admissionDate": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO date or date-time accepted; date-only fields persist as PostgreSQL DATE."
+      },
+      "temporaryPassword": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "required": [
+      "name",
+      "email",
+      "enrollmentNumber",
+      "department",
+      "course",
+      "semester",
+      "academicYear",
+      "admissionDate"
+    ],
+    "additionalProperties": false
+  },
+  "patch /students/{id}": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 150
+      },
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "enrollmentNumber": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "department": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 150
+      },
+      "course": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 150
+      },
+      "semester": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "academicYear": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+      },
+      "phone": {
+        "type": "string",
+        "maxLength": 30,
+        "nullable": true
+      },
+      "admissionDate": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO date or date-time accepted; date-only fields persist as PostgreSQL DATE."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "patch /students/{id}/status": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "SUSPENDED",
+          "INACTIVE"
+        ]
+      }
+    },
+    "required": [
+      "status"
+    ],
+    "additionalProperties": false
+  },
+  "patch /me/profile": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 150
+      },
+      "phone": {
+        "type": "string",
+        "maxLength": 30,
+        "nullable": true
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "post /categories": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 120
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 2000,
+        "nullable": true
+      }
+    },
+    "required": [
+      "name"
+    ],
+    "additionalProperties": false
+  },
+  "patch /categories/{id}": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 120
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 2000,
+        "nullable": true
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "post /books": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "author": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "isbn": {
+        "type": "string",
+        "maxLength": 32,
+        "nullable": true
+      },
+      "publisher": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "publicationYear": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 2100
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "language": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000
+      },
+      "coverImageUrl": {
+        "type": "string",
+        "format": "uri",
+        "nullable": true
+      },
+      "categoryId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "shelfLocation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "required": [
+      "title",
+      "author",
+      "publisher",
+      "publicationYear",
+      "edition",
+      "language",
+      "description",
+      "categoryId",
+      "shelfLocation"
+    ],
+    "additionalProperties": false
+  },
+  "patch /books/{id}": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "author": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "isbn": {
+        "type": "string",
+        "maxLength": 32,
+        "nullable": true
+      },
+      "publisher": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "publicationYear": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 2100
+      },
+      "edition": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "language": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 10000
+      },
+      "coverImageUrl": {
+        "type": "string",
+        "format": "uri",
+        "nullable": true
+      },
+      "categoryId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "shelfLocation": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "post /books/{id}/copies": {
+    "type": "object",
+    "properties": {
+      "accessionNumber": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "barcode": {
+        "type": "string",
+        "maxLength": 100,
+        "nullable": true
+      },
+      "condition": {
+        "type": "string",
+        "enum": [
+          "NEW",
+          "GOOD",
+          "FAIR",
+          "POOR",
+          "DAMAGED"
+        ]
+      },
+      "acquiredAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO date or date-time accepted; date-only fields persist as PostgreSQL DATE."
+      }
+    },
+    "required": [
+      "accessionNumber"
+    ],
+    "additionalProperties": false
+  },
+  "post /books/{id}/copies/bulk": {
+    "type": "object",
+    "properties": {
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "prefix": {
+        "type": "string",
+        "maxLength": 50
+      },
+      "condition": {
+        "type": "string",
+        "enum": [
+          "NEW",
+          "GOOD",
+          "FAIR",
+          "POOR",
+          "DAMAGED"
+        ]
+      },
+      "acquiredAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO date or date-time accepted; date-only fields persist as PostgreSQL DATE."
+      }
+    },
+    "required": [
+      "quantity"
+    ],
+    "additionalProperties": false
+  },
+  "patch /inventory/copies/{id}": {
+    "type": "object",
+    "properties": {
+      "condition": {
+        "type": "string",
+        "enum": [
+          "NEW",
+          "GOOD",
+          "FAIR",
+          "POOR",
+          "DAMAGED"
+        ]
+      },
+      "barcode": {
+        "type": "string",
+        "maxLength": 100,
+        "nullable": true,
+        "minLength": 1
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "patch /inventory/copies/{id}/status": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "AVAILABLE",
+          "MAINTENANCE",
+          "DAMAGED",
+          "WITHDRAWN"
+        ]
+      }
+    },
+    "required": [
+      "status"
+    ],
+    "additionalProperties": false
+  },
+  "post /loans/issue": {
+    "type": "object",
+    "properties": {
+      "studentId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "enrollmentNumber": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "bookCopyId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "accessionNumber": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "notes": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "post /loans/{id}/return": {
+    "type": "object",
+    "properties": {
+      "condition": {
+        "type": "string",
+        "enum": [
+          "NEW",
+          "GOOD",
+          "FAIR",
+          "POOR",
+          "DAMAGED"
+        ],
+        "default": "GOOD"
+      },
+      "notes": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "post /loans/{id}/renew": {
+    "type": "object",
+    "properties": {
+      "notes": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "post /loans/{id}/mark-lost": {
+    "type": "object",
+    "properties": {
+      "notes": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "post /fines/{id}/payments": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": "string",
+        "pattern": "^\\d{1,10}(\\.\\d{1,2})?$"
+      },
+      "paymentMethod": {
+        "type": "string",
+        "enum": [
+          "CASH",
+          "UPI",
+          "BANK_TRANSFER",
+          "OTHER"
+        ]
+      },
+      "idempotencyKey": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 200
+      },
+      "referenceNumber": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "notes": {
+        "type": "string",
+        "maxLength": 2000
+      }
+    },
+    "required": [
+      "amount",
+      "paymentMethod",
+      "idempotencyKey"
+    ],
+    "additionalProperties": false
+  },
+  "post /fines/{id}/waive": {
+    "type": "object",
+    "properties": {
+      "reason": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 2000
+      }
+    },
+    "required": [
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "patch /settings": {
+    "type": "object",
+    "properties": {
+      "maxBorrowLimit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "loanDurationDays": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 365
+      },
+      "finePerDay": {
+        "type": "string",
+        "pattern": "^\\d{1,8}(\\.\\d{1,2})?$"
+      },
+      "maxRenewals": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20
+      },
+      "renewalDurationDays": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 365
+      },
+      "blockOnUnpaidFines": {
+        "type": "boolean"
+      },
+      "maxOutstandingFine": {
+        "type": "string",
+        "pattern": "^\\d{1,8}(\\.\\d{1,2})?$"
+      },
+      "blockOnOverdueLoans": {
+        "type": "boolean"
+      },
+      "reservationExpiryHours": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 720
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  }
+}

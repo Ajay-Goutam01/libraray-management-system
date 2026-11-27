@@ -1,0 +1,5 @@
+import {z} from 'zod';import {ApiError} from '../utils/ApiError.js';import {updateCopy} from '../modules/inventory/inventory.service.js';import {apiResponse} from '../utils/ApiResponse.js';import {asyncHandler} from '../utils/asyncHandler.js';import {authorizeRoles} from './authorize.js';
+const condition=z.enum(['NEW','GOOD','FAIR','POOR','DAMAGED']);
+const patch=z.object({condition:condition.optional(),barcode:z.string().trim().min(1).max(100).nullable().optional()}).strict();
+const status=z.object({status:z.enum(['AVAILABLE','MAINTENANCE','DAMAGED','WITHDRAWN'])}).strict();
+export const inventoryGuard=[authorizeRoles('ADMIN','LIBRARIAN'),asyncHandler(async(req,res,next)=>{if(req.method!=='PATCH')return next();const isStatus=req.path.endsWith('/status');const result=(isStatus?status:patch).safeParse(req.body);if(!result.success)throw new ApiError(400,'Invalid copy update',isStatus?'INVALID_STATUS_TRANSITION':'VALIDATION_ERROR');const id=req.path.split('/')[2];res.json(apiResponse(await updateCopy(id,result.data,req.user.id)));})];

@@ -1,0 +1,1010 @@
+{
+  "info": {
+    "name": "Library Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "csrfToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/",
+        "description": "Access: PUBLIC.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health",
+        "description": "Access: PUBLIC.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /ready",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/ready",
+        "description": "Access: PUBLIC. 503 when the database is unavailable See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1",
+        "description": "Access: PUBLIC.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/pagination-check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/pagination-check",
+        "description": "Access: PUBLIC. Pagination diagnostic endpoint. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/auth/csrf",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/auth/csrf",
+        "description": "Access: PUBLIC.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set(\"csrfToken\", pm.response.json().data.csrfToken);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/v1/auth/admin/login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/admin/login",
+        "description": "Access: PUBLIC. ADMIN and LIBRARIAN portal. Sanitized user fields: id,name,email,role,status,mustChangePassword. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/student/login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/student/login",
+        "description": "Access: PUBLIC.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/refresh",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/refresh",
+        "description": "Access: REFRESH_COOKIE. Rotate opaque refresh cookie. Never return tokens in JSON. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/logout",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/auth/logout-all",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/logout-all",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/auth/me",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/auth/me",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/auth/change-password",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/change-password",
+        "description": "Access: AUTHENTICATED. Clears cookies and revokes all sessions; log in again. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/auth/sessions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/auth/sessions",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/auth/sessions/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/auth/sessions/{id}",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/students",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/students",
+        "description": "Access: STAFF. Creates User and StudentProfile atomically; role is server-assigned. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/students",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/students/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/students/{id}",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/students/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/students/{id}",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/students/{id}/status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/students/{id}/status",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/students/{id}/reset-password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/students/{id}/reset-password",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/profile",
+        "description": "Access: STUDENT.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/me/profile",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/profile",
+        "description": "Access: STUDENT.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/categories",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/categories",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/categories/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/categories/{id}",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/categories",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/categories",
+        "description": "Access: STAFF. Unique name See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/categories/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/categories/{id}",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "DELETE /api/v1/categories/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/categories/{id}",
+        "description": "Access: STAFF. 409 if associated books exist. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/books",
+        "description": "Access: AUTHENTICATED. Students always see only non-archived books. List category contains only id/name; detail category includes all Category fields. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/books/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/books/{id}",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/books",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/books",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/books/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/books/{id}",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/books/{id}/archive",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/books/{id}/archive",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/books/{id}/restore",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/books/{id}/restore",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/books/{id}/copies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/books/{id}/copies",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/books/{id}/copies",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/books/{id}/copies",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/books/{id}/copies/bulk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/books/{id}/copies/bulk",
+        "description": "Access: STAFF. Maximum 100; generated accession numbers use random request identifiers. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/inventory/copies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/inventory/copies",
+        "description": "Access: STAFF. Inventory filters by status/bookId; search matches accession number, barcode or book title (case insensitive). See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/inventory/copies/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/inventory/copies/{id}",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/inventory/copies/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/inventory/copies/{id}",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/inventory/copies/{id}/status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/inventory/copies/{id}/status",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/inventory/summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/inventory/summary",
+        "description": "Access: STAFF.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/loans/issue",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/loans/issue",
+        "description": "Access: ISSUE_BOOK. Use StudentProfile UUID or enrollmentNumber; use bookCopyId or accessionNumber. Mandatory password change must be complete. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/loans",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/loans",
+        "description": "Access: ISSUE_BOOK.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/loans/overdue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/loans/overdue",
+        "description": "Access: ISSUE_BOOK.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/loans/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/loans/{id}",
+        "description": "Access: ISSUE_BOOK.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/loans/{id}/return",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/loans/{id}/return",
+        "description": "Access: RETURN_BOOK.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/loans/{id}/renew",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/loans/{id}/renew",
+        "description": "Access: ISSUE_BOOK.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/loans/{id}/mark-lost",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/loans/{id}/mark-lost",
+        "description": "Access: ISSUE_BOOK.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/fines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/fines",
+        "description": "Access: MANAGE_FINES.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/fines/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/fines/{id}",
+        "description": "Access: MANAGE_FINES.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/fines/{id}/payments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/fines/{id}/payments",
+        "description": "Access: MANAGE_FINES.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/fines/{id}/payments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/fines/{id}/payments",
+        "description": "Access: MANAGE_FINES. Amounts are decimal strings; duplicate identical idempotency keys replay original receipt. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "POST /api/v1/fines/{id}/waive",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/fines/{id}/waive",
+        "description": "Access: WAIVE_FINE.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/loans",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/loans",
+        "description": "Access: STUDENT. Identity comes only from the authenticated session. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/history",
+        "description": "Access: STUDENT. Identity comes only from the authenticated session. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/fines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/fines",
+        "description": "Access: STUDENT. Identity comes only from the authenticated session. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/payments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/payments",
+        "description": "Access: STUDENT. Identity comes only from the authenticated session. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/students/{id}/loans",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/students/{id}/loans",
+        "description": "Access: STAFF. ID is User UUID, not StudentProfile UUID. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/students/{id}/fines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/students/{id}/fines",
+        "description": "Access: STAFF. ID is User UUID, not StudentProfile UUID. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/dashboard/admin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/dashboard/admin",
+        "description": "Access: VIEW_REPORTS.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/dashboard/admin/activity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/dashboard/admin/activity",
+        "description": "Access: VIEW_REPORTS.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/dashboard/admin/popular-books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/dashboard/admin/popular-books",
+        "description": "Access: VIEW_REPORTS.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/dashboard",
+        "description": "Access: STUDENT.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/settings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/settings",
+        "description": "Access: VIEW_REPORTS.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/settings",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/settings",
+        "description": "Access: MANAGE_SETTINGS. ADMIN only. Existing loan due dates and fine-rate snapshots remain unchanged. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/notifications",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/me/notifications/unread-count",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/me/notifications/unread-count",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/me/notifications/{id}/read",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/notifications/{id}/read",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "PATCH /api/v1/me/notifications/read-all",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRF-Token",
+            "value": "{{csrfToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/me/notifications/read-all",
+        "description": "Access: AUTHENTICATED.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/reports/loans",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/reports/loans",
+        "description": "Access: VIEW_REPORTS. Date range applies to issuedAt for loans, createdAt for other reports; default trailing 31 Kolkata days, max 366. CSV exports only the requested page (max 100), nesting as quoted JSON; formula cells escaped. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/reports/overdue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/reports/overdue",
+        "description": "Access: VIEW_REPORTS. Date range applies to issuedAt for loans, createdAt for other reports; default trailing 31 Kolkata days, max 366. CSV exports only the requested page (max 100), nesting as quoted JSON; formula cells escaped. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/reports/fines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/reports/fines",
+        "description": "Access: VIEW_REPORTS. Date range applies to issuedAt for loans, createdAt for other reports; default trailing 31 Kolkata days, max 366. CSV exports only the requested page (max 100), nesting as quoted JSON; formula cells escaped. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/reports/inventory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/reports/inventory",
+        "description": "Access: VIEW_REPORTS. Date range applies to issuedAt for loans, createdAt for other reports; default trailing 31 Kolkata days, max 366. CSV exports only the requested page (max 100), nesting as quoted JSON; formula cells escaped. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/reports/students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/reports/students",
+        "description": "Access: VIEW_REPORTS. Date range applies to issuedAt for loans, createdAt for other reports; default trailing 31 Kolkata days, max 366. CSV exports only the requested page (max 100), nesting as quoted JSON; formula cells escaped. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/audit-logs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/audit-logs",
+        "description": "Access: VIEW_AUDIT_LOGS.  See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    },
+    {
+      "name": "GET /api/v1/audit-logs/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/v1/audit-logs/{id}",
+        "description": "Access: VIEW_AUDIT_LOGS. ADMIN only; arbitrary metadata is excluded for credential safety. See FRONTEND_API_CONTRACT.md for body/query schemas."
+      }
+    }
+  ]
+}

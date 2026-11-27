@@ -1,0 +1,13 @@
+import {Router} from 'express';
+import {validate} from '../../middleware/validate.js';
+import {requirePermissions} from '../../middleware/authorize.js';
+import * as v from './loans.validation.js';
+import * as c from './loans.controller.js';
+const r=Router();r.use(requirePermissions('ISSUE_BOOK'));
+r.post('/issue',validate({body:v.issueSchema}),c.issue);
+r.get('/',validate({query:v.querySchema}),c.list);
+r.get('/overdue',validate({query:v.querySchema}),(req,res,next)=>{req.validated.query.overdue='true';next();},c.list);
+r.get('/:id',validate({params:v.idSchema}),c.get);
+r.post('/:id/return',requirePermissions('RETURN_BOOK'),validate({params:v.idSchema,body:v.returnSchema}),c.mutate('return'));
+r.post('/:id/renew',validate({params:v.idSchema,body:v.notesSchema}),c.mutate('renew'));
+r.post('/:id/mark-lost',validate({params:v.idSchema,body:v.notesSchema}),c.mutate('lost'));export default r;

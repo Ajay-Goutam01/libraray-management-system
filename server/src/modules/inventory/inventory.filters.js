@@ -1,0 +1,1 @@
+export function inventoryWhere(query){return {AND:[query.status?{status:query.status}:{},query.bookId?{bookId:query.bookId}:{},query.search?{OR:[{accessionNumber:{contains:query.search,mode:'insensitive'}},{barcode:{contains:query.search,mode:'insensitive'}},{book:{title:{contains:query.search,mode:'insensitive'}}}]}:{}]};}

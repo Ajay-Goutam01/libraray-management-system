@@ -1,0 +1,2 @@
+import {it,expect} from 'vitest';import {inventoryWhere} from '../../src/modules/inventory/inventory.filters.js';
+it('combines copy search with availability and book restrictions',()=>{const result=inventoryWhere({search:'DEMO-',status:'AVAILABLE',bookId:'book'});expect(result.AND.slice(0,2)).toEqual([{status:'AVAILABLE'},{bookId:'book'}]);expect(result.AND[2].OR).toEqual([{accessionNumber:{contains:'DEMO-',mode:'insensitive'}},{barcode:{contains:'DEMO-',mode:'insensitive'}},{book:{title:{contains:'DEMO-',mode:'insensitive'}}}]);});

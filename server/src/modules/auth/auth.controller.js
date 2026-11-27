@@ -1,0 +1,16 @@
+import { apiResponse } from '../../utils/ApiResponse.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
+import { staffLogin, studentLogin, refresh, changePassword } from './auth.service.js';
+import { setAuthCookies, clearAuthCookies, REFRESH_COOKIE } from '../../utils/cookieUtils.js';
+import { prisma } from '../../config/database.js';
+import { issueCsrf } from '../../middleware/csrf.js';
+export const staffLoginController = asyncHandler(async (req, res) => { const out = await staffLogin(req.body, req); setAuthCookies(res, out.access, out.refresh); res.json(apiResponse(out.data, 'Login successful')); });
+export const studentLoginController = asyncHandler(async (req, res) => { const out = await studentLogin(req.body, req); setAuthCookies(res, out.access, out.refresh); res.json(apiResponse(out.data, 'Login successful')); });
+export const refreshController = asyncHandler(async (req, res) => { const out = await refresh(req.cookies?.[REFRESH_COOKIE]); setAuthCookies(res, out.access, out.refresh); res.json(apiResponse({ user: out.user }, 'Session refreshed')); });
+export const logoutController = asyncHandler(async (req, res) => { await prisma.session.updateMany({ where: { id: req.user.sessionId, revokedAt: null }, data: { revokedAt: new Date() } }); clearAuthCookies(res); res.json(apiResponse({}, 'Logged out')); });
+export const logoutAllController = asyncHandler(async (req, res) => { await prisma.session.updateMany({ where: { userId: req.user.id, revokedAt: null }, data: { revokedAt: new Date() } }); await prisma.auditLog.create({ data: { actorId: req.user.id, action: 'SESSIONS_REVOKED', entityType: 'User', entityId: req.user.id } }); clearAuthCookies(res); res.json(apiResponse({}, 'All sessions revoked')); });
+export const meController = (req, res) => res.json(apiResponse({ user: req.user }, 'Authentication status'));
+export const changePasswordController = asyncHandler(async (req, res) => { await changePassword(req.user, req.body); clearAuthCookies(res); res.json(apiResponse({}, 'Password changed; please log in again')); });
+export const sessionsController = asyncHandler(async (req, res) => { const sessions = await prisma.session.findMany({ where: { userId: req.user.id, revokedAt: null, expiresAt: { gt: new Date() } }, select: { id: true, userAgent: true, createdAt: true, expiresAt: true }, orderBy: { createdAt: 'desc' } }); res.json(apiResponse({ sessions: sessions.map((s) => ({ ...s, current: s.id === req.user.sessionId })) })); });
+export const revokeSessionController = asyncHandler(async (req, res) => { const r = await prisma.session.updateMany({ where: { id: req.params.id, userId: req.user.id, revokedAt: null }, data: { revokedAt: new Date() } }); if (!r.count) return res.status(404).json({ success: false, message: 'Session not found', code: 'NOT_FOUND' }); res.json(apiResponse({}, 'Session revoked')); });
+export const csrfController = (req, res) => res.json(apiResponse({ csrfToken: issueCsrf(req, res) }, 'CSRF token issued'));

@@ -1,0 +1,2 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const spec=JSON.parse(await readFile(new URL('../../server/docs/openapi.json',import.meta.url),'utf8'));const requests={};for(const [path,methods] of Object.entries(spec.paths))for(const [method,op] of Object.entries(methods)){const schema=op.requestBody?.content?.['application/json']?.schema;if(schema)requests[`${method} ${path.replace('/api/v1','')}`]=schema;}await writeFile(new URL('../src/lib/contracts.json',import.meta.url),JSON.stringify(requests,null,2));
